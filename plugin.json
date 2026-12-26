@@ -1,9 +1,9 @@
 {
-  "manifest_version": 1,
+  "manifest_version": 2,
   "id": "sframe.system-skills",
   "name": "SFrame System Skills",
   "description": "Official SFrame workflows for projects, editing, characters, film, Comp, media and sound.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "skills_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-system-skills",
@@ -12,5 +12,53 @@
     "name": "2noScript",
     "github": "2noScript",
     "avatar_url": "https://github.com/2noScript.png"
-  }
+  },
+  "requires": [],
+  "items": [
+    {
+      "id": "sframe-character",
+      "kind": "skill",
+      "entry": "plugins/sframe-character/SKILL.md"
+    },
+    {
+      "id": "sframe-cli",
+      "kind": "skill",
+      "entry": "plugins/sframe-cli/SKILL.md"
+    },
+    {
+      "id": "comp",
+      "kind": "skill",
+      "entry": "plugins/sframe-comp/SKILL.md"
+    },
+    {
+      "id": "sframe-dubbing",
+      "kind": "skill",
+      "entry": "plugins/sframe-dubbing/SKILL.md"
+    },
+    {
+      "id": "sframe-edit",
+      "kind": "skill",
+      "entry": "plugins/sframe-edit/SKILL.md"
+    },
+    {
+      "id": "sframe-film",
+      "kind": "skill",
+      "entry": "plugins/sframe-film/SKILL.md"
+    },
+    {
+      "id": "sframe-filmmaking",
+      "kind": "skill",
+      "entry": "plugins/sframe-filmmaking/SKILL.md"
+    },
+    {
+      "id": "sframe-media",
+      "kind": "skill",
+      "entry": "plugins/sframe-media/SKILL.md"
+    },
+    {
+      "id": "sframe-sound",
+      "kind": "skill",
+      "entry": "plugins/sframe-sound/SKILL.md"
+    }
+  ]
 }

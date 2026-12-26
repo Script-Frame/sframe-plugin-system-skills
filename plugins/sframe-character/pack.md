@@ -1,12 +1,14 @@
-# Character pack v1
+# Character pack · manifest v2
 
 A project owns editable actors under `characters/<id>/` beside `clips/`. A project actor follows the same file contract as an individual template. Only the distribution pack needs a plugin manifest and license. A Comp gets a separate snapshot under its own characters directory.
 
-A source pack carries editable files, separate from a Film SDK serialized graph. Keep channel rules in project AGENTS.md. The root contains LICENSE, plugin.json and characters/. For plugin.json supply real author, repository and license values.
+A source pack carries editable files, separate from a Film SDK serialized graph. Keep channel rules in project AGENTS.md. The root contains LICENSE, plugin.json and plugins/. For plugin.json supply real author, repository and license values.
 
 ```json
 {
-  "manifest_version": 1,
+  "manifest_version": 2,
+  "requires": [],
+  "items": [{"id":"guide","kind":"character","entry":"plugins/guide/character.json","preview":{"thumbnail":"thumb.webp"}}],
   "id": "studio.cast",
   "name": "Studio Cast",
   "description": "Original cast",
@@ -19,7 +21,7 @@ A source pack carries editable files, separate from a Film SDK serialized graph.
 }
 ```
 
-Each characters/<id>/ has a required character.json, skin/index.json, character.js, README.md and a 640 × 360 thumb.webp captured from the actual isolated actor with alpha and no baked background or labels. Use lowercase ASCII letters and digits separated by hyphens. Include all local dependencies, rig/, appearance/ and behavior/ as needed. Avoid hidden files, symlinks, arbitrary setup scripts, source photos and credentials. IDs must match the directory. Only advertise implemented actions.
+Each distributed plugins/<slug>/ has a required character.json, skin/index.json, character.js, README.md and a 640 × 360 thumb.webp captured from the actual isolated actor with alpha and no baked background or labels. Use lowercase ASCII letters and digits separated by hyphens. Include all local dependencies, rig/, appearance/ and behavior/ as needed. Avoid hidden files, symlinks, arbitrary setup scripts, source photos and credentials. The ID must match the manifest item and character.json. In projects and Comps use characters/<id>/. Only advertise implemented actions.
 
 ```json
 {

@@ -1,6 +1,6 @@
 {
   "name": "sframe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create HTML video compositions and procedural sounds, and work with SFrame projects using the Desktop Editor and CLI.",
   "author": {
     "name": "2noScript",
@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/2noScript/sframe-plugin-system-skills",
   "repository": "https://github.com/2noScript/sframe-plugin-system-skills",
-  "skills": "./skills/",
+  "skills": "./plugins/",
   "interface": {
     "displayName": "SFrame",
     "shortDescription": "Create and edit videos",
@@ -23,7 +23,7 @@
       "List the installed SFrame agent skills.",
       "Create a rain sound effect with sframe sound."
     ],
-    "composerIcon": "./desktop/src-tauri/icons/icon.png",
-    "logo": "./desktop/src-tauri/icons/icon.png"
+    "composerIcon": "./.codex-plugin/icon.png",
+    "logo": "./.codex-plugin/icon.png"
   }
 }

@@ -21,7 +21,7 @@ Supply comma-separated source ticks. For placed clips also check the scene using
 | Check | Evidence |
 | --- | --- |
 | Timing | First, key action, contact, reaction, either side of cuts and last valid frame. Seek A → B → A and compare pixels and IDs |
-| Anatomy | Compare expected visible parts with Objects. Pick the eye center, an edge and empty space after scaling and turning |
+| Anatomy | Compare expected visible parts with `listObjects` hits. Pick the eye center, an edge and empty space after scaling and turning |
 | Wardrobe | Compare two compatible full sets at one tick, then a single part. Keep joints and the other actor unchanged. Confirm an incompatible set is absent |
 | Persistence | For requested placement changes verify reset, undo, redo and reopen in a disposable project. Leave the requested final state intact |
 | Presentation | Check framing, readable expressions, grounded feet, attached props, audio sync and absence of diagnostic overlays |

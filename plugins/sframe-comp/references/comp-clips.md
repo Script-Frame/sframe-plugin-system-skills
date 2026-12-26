@@ -4,7 +4,7 @@ Use this contract to author a Comp package for an SFrame project.
 
 ## Inspect a Film rig
 
-Choose the placed Comp and open **Properties → Objects → Rig**. Inspect contact poses and scrub across cuts. The overlay shows declared joints only and stays out of exports. Film SDK `sampleCharacter` supplies joint groups automatically. For custom groups use `rigJoint: true` at the actual joint origin and parent them to the corresponding joint chain. Use the same pose data as the artwork. Never estimate bones from artwork bounds.
+Inspect sampled joints in the Film SDK at contact poses and across cuts. Comp Properties provides Basic and Speed. Pause Preview and Shift-click registered parts to check object IDs. Film SDK `sampleCharacter` supplies joint groups automatically. For custom groups use `rigJoint: true` at the actual joint origin and parent them to the corresponding joint chain. Use the same pose data as the artwork. Never estimate bones from artwork bounds.
 
 ## Comp deliverables from creative skills
 
