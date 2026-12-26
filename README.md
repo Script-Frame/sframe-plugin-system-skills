@@ -6,6 +6,10 @@ Built-in workflows for the SFrame CLI, editor, compositions and media.
 
 In **Settings → Plugins**, select **SFrame System Skills → Download**. This pack stays enabled.
 
-## Use
+## Usage
 
 Browse **Settings → Skills** or open the [skill index](SKILLS.md) for workflows and Codex setup.
+
+## Links
+
+[Releases](https://github.com/Script-Frame/sframe-plugin-system-skills/releases) · [License](LICENSE)
