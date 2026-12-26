@@ -7,6 +7,8 @@ description: Create and edit SFrame projects from the CLI, inspect and import Li
 
 Use the project-compatible `sframe` and `sframe-engine-worker` binaries. Keep them in the same directory or set `SFRAME_CAPTURE_WORKER` to the worker path. The executables use `.exe` on Windows. Render a saved project with `sframe render`. For a project open in Desktop, choose its scene and use **Export** in the app. Follow the [clip authoring contract](../sframe-comp/SKILL.md) when validating a clip.
 
+Download **SFrame System Skills** once in **Settings → Plugins**. Projects without a pin use the selected official pack. Use `--skills` only after download to take a local snapshot.
+
 For a Live Comp URL run `sframe comp live <id> --json` from the project root.
 Read the first line and return the complete result.url including its private
 fragment to the requester. Keep the process running while viewing. It serves
@@ -20,7 +22,7 @@ Use the folder name under clips/comp as the ID. Add `--at 2.5` for a source time
 | Locate or install the pinned skill pack | `sframe skills path comp --json` and `sframe skills install --json` |
 | Create a project | `sframe project create <existing-parent> --name <name> --json` |
 | Create an editable Comp package in the current project | `sframe comp init <id> --name <name> --duration-ms <ms> --json` |
-| Find or copy a [reusable actor](../sframe-character/SKILL.md) | `sframe characters list "wave" --json` then `sframe characters add <id> --pack <plugin-id> --version <version> --comp <comp-id> --json`. Read the returned guide and bind the actor to the scene. |
+| Find or copy a [reusable actor](../sframe-character/SKILL.md) | `sframe characters list --project --json` then `sframe characters add <id> --project --comp <comp-id> --json`. Read the returned guide and bind the actor to the scene. |
 | List Comp templates or find a guide by its exact catalog ID | `sframe comp templates --json` and `sframe comp templates <template-id> --json` |
 | List caption templates or find an installed guide by ID | `sframe captions templates --json` and `sframe captions templates <template-id> --json`. Pass `--pack <plugin-id>` if the ID is ambiguous. Read the file at `result.guide`. |
 | Copy a sample or initialize a non-film template Comp | `sframe comp init --template <template-id> --json`. For animated films follow [Film integration](../sframe-film/references/architecture.md#adapt-a-template-for-film) and create a blank Comp without --template. |
