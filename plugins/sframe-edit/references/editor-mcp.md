@@ -33,7 +33,7 @@ This `sframe_timeline_apply_edit` example inserts a built-in Text clip at 2.5 se
   "edit": {
     "action": "insert_assets",
     "request": {
-      "sources": [{ "source": "plugin:sframe.clips@2.0.1/default", "duration_ticks": null }],
+      "sources": [{ "source": "plugin:sframe.clips@1.0.0/254", "duration_ticks": null }],
       "start_ticks": 300000
     }
   }
@@ -84,7 +84,7 @@ To undo or redo a requested change, call `sframe_timeline_edit_history` with `se
 ## Scenes, transitions, and keyframes
 
 - **Scene selection.** Call `sframe_scene_select` with the session, target `scene_id`, and latest `expected_revision`. Scene selection keeps the manifest revision. Use `sframe_project_edit_scenes` with the session, revision, operation ID, and `edit: {"action":"create","template_scene_id":"<id>"}` to create an empty scene using the template scene's canvas. Use `edit: {"action":"delete","scene_id":"<id>"}` only for an explicitly requested scene deletion. Deletion removes that scene's Undo history. Read the resulting active scene and project before continuing.
-- **Transitions.** In `transition_cuts`, choose the intended cut by its track and adjacent placement IDs. Check `locked` and `available_duration_ticks`. Send `{"action":"add_transition","source":"plugin:sframe.clips@2.0.1/crossfade","from_clip_id":"<left-id>","to_clip_id":"<right-id>"}` with the preset source from capabilities. Read the newly assigned transition ID. Set duration with `set_transition_duration`, its `transition_id`, and `duration_ticks`. For example, 0.5 seconds is 60,000 ticks. Keep the duration within the limits of that cut. A `null` duration restores the preset default subject to the available space.
+- **Transitions.** In `transition_cuts`, choose the intended cut by its track and adjacent placement IDs. Check `locked` and `available_duration_ticks`. Send `{"action":"add_transition","source":"plugin:sframe.clips@1.0.0/266","from_clip_id":"<left-id>","to_clip_id":"<right-id>"}` with the preset source from capabilities. Read the newly assigned transition ID. Set duration with `set_transition_duration`, its `transition_id`, and `duration_ticks`. For example, 0.5 seconds is 60,000 ticks. Keep the duration within the limits of that cut. A `null` duration restores the preset default subject to the available space.
 - **Keyframes.** Check the property definition supports keyframes. Send the scene tick in `position_ticks`, the exact property address, numeric `value`, and optionally `easing` as `linear`, `hold`, or `ease_in_out`. SFrame converts the scene tick to the placement's keyframe time. Verify at the edited tick and a neighboring tick.
 
 - **Track & canvas helpers.** Use `delete_track` (`{ "action": "delete_track", "track_id": "<id>" }`) to remove an empty or unwanted secondary track, `set_main_magnetic` (`{ "action": "set_main_magnetic", "enabled": true }`) to toggle Main magnetic snap, `apply_canvas_to_main_track` (`{ "action": "apply_canvas_to_main_track", "clip_id": "<id>" }`) to fit the scene canvas to a Main-track clip, and `unlink_audio` (`{ "action": "unlink_audio", "clip_id": "<video-clip-id>" }`) to detach embedded audio onto an audio track.
@@ -133,7 +133,7 @@ Report the changes confirmed by the final scene read, including any independent 
 
 For a URL that survives closing Desktop use [CLI Live Comp](../../sframe-cli/SKILL.md) instead. For a user on the Desktop machine, call `sframe_preview_open` with `{"session_id":"<session-id>","source":"clips/comp/<id>","t":2.5}`. The optional start time is in source seconds, strictly before the end. Use the exact Library source. Read or Edit permission is sufficient. This plays the isolated Comp with its audio and follows saved changes. Use the capture tools for the composited Timeline.
 
-Return the complete `url` including its private fragment in a Markdown link. Only share it with the requester. It contains a temporary read capability for that package. Keep Desktop, MCP and the attachment open. Do not claim the user can watch inline or from another machine. Do not infer that playback succeeded from link creation.
+Desktop assigns a separate loopback port for the Live player. Never construct the link from the MCP endpoint. Return the complete `url` including its private fragment in a Markdown link. Only share it with the requester. It contains a temporary read capability for that package. Keep Desktop, MCP and the attachment open. Do not claim the user can watch inline or from another machine. Do not infer that playback succeeded from link creation.
 
 List live links with `sframe_preview_list` using `session_id`. Its `previews` array includes `preview_id`, `source`, `project_id`, `url` and remaining `expires_in_seconds`. Reuse a matching link when appropriate. Close a requested link with `sframe_preview_close` using `session_id` and `preview_id`. The limit is eight per attachment and each expires after 1 hour. Closing the project session also revokes its links.
 

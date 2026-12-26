@@ -3,10 +3,10 @@
   "id": "sframe.system-skills",
   "name": "SFrame System Skills",
   "description": "Official SFrame workflows for projects, editing, characters, film, Comp, media and sound.",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "kind": "skills_pack",
   "api_version": 1,
-  "repository": "https://github.com/2noScript/sframe-plugin-system-skills",
+  "repository": "https://github.com/Script-Frame/sframe-plugin-system-skills",
   "license": "LicenseRef-SFrame",
   "author": {
     "name": "2noScript",
@@ -16,47 +16,56 @@
   "requires": [],
   "items": [
     {
-      "id": "sframe-character",
+      "id": "280",
+      "name": "sframe-character",
       "kind": "skill",
       "entry": "plugins/sframe-character/SKILL.md"
     },
     {
-      "id": "sframe-cli",
+      "id": "281",
+      "name": "sframe-cli",
       "kind": "skill",
       "entry": "plugins/sframe-cli/SKILL.md"
     },
     {
-      "id": "comp",
+      "id": "282",
+      "name": "comp",
       "kind": "skill",
       "entry": "plugins/sframe-comp/SKILL.md"
     },
     {
-      "id": "sframe-dubbing",
+      "id": "283",
+      "name": "sframe-dubbing",
       "kind": "skill",
       "entry": "plugins/sframe-dubbing/SKILL.md"
     },
     {
-      "id": "sframe-edit",
+      "id": "284",
+      "name": "sframe-edit",
       "kind": "skill",
       "entry": "plugins/sframe-edit/SKILL.md"
     },
     {
-      "id": "sframe-film",
+      "id": "285",
+      "name": "sframe-film",
       "kind": "skill",
       "entry": "plugins/sframe-film/SKILL.md"
     },
     {
-      "id": "sframe-filmmaking",
+      "id": "286",
+      "name": "sframe-filmmaking",
       "kind": "skill",
       "entry": "plugins/sframe-filmmaking/SKILL.md"
     },
     {
-      "id": "sframe-media",
+      "id": "287",
+      "name": "sframe-media",
       "kind": "skill",
       "entry": "plugins/sframe-media/SKILL.md"
     },
     {
-      "id": "sframe-sound",
+      "id": "288",
+      "name": "sframe-sound",
       "kind": "skill",
       "entry": "plugins/sframe-sound/SKILL.md"
     }

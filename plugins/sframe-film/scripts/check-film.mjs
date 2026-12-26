@@ -7,7 +7,7 @@ function requireFilm(condition, message) {
 async function checkFilm(directory) {
   requireFilm(directory, "Usage: bun check-film.mjs clips/comp/<id>");
   const pin = await Bun.file(new URL("../references/film-importmap.json", import.meta.url)).json();
-  const url = pin.imports["sframe-film"];
+  const url = pin.imports["sframe-film-sdk"];
   let mapText = "";
   let maps = 0;
   let entries = 0;
@@ -35,14 +35,14 @@ async function checkFilm(directory) {
   requireFilm(hosts === 1 && maps === 1 && entries === 1 && surfaces === 1,
     "Expected one Clip SDK host, import map, module entry and Film canvas");
   const map = JSON.parse(mapText);
-  requireFilm(map.imports?.["sframe-film"] === url && map.integrity?.[url] === pin.integrity[url],
+  requireFilm(map.imports?.["sframe-film-sdk"] === url && map.integrity?.[url] === pin.integrity[url],
     "Missing or mismatched Film SDK URL or integrity");
   const source = await Bun.file(join(directory, "animation.js")).text();
   const parser = new Bun.Transpiler({ loader: "js", treeShaking: true, trimUnusedImports: true });
   const code = parser.transformSync(source);
   const imports = parser.scanImports(code);
-  requireFilm(imports.some(item => item.kind === "import-statement" && item.path === "sframe-film"),
-    "Missing or unused sframe-film import in animation.js");
+  requireFilm(imports.some(item => item.kind === "import-statement" && item.path === "sframe-film-sdk"),
+    "Missing or unused sframe-film-sdk import in animation.js");
   for (const method of ["mountFilm", "renderAt", "inspectRegion", "dispose"]) {
     requireFilm(new RegExp("\\b" + method + "\\s*\\(").test(code), "Missing Film entry call " + method);
   }

@@ -4,10 +4,10 @@ Use this guide for techniques shared by folded-paper templates. Open the selecte
 
 | Guide | Choose when |
 | --- | --- |
-| [Popup 2D](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/popup-2d/guidance.md) | The camera is mostly fixed and printed cutouts provide the depth. |
-| [Popup 3D](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/popup-3d/guidance.md) | The camera sees the edge of the card, the joints move in depth, or the lighting changes in space. |
-| [Structures](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/structures/guidance.md) | The shot centers on a particular fold or the construction of a prop. |
-| [Papercraft Sports](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/papercraft-sports/guidance.md) | The story depends on visible player action, contact and motion across cuts. |
+| [Popup 2D](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/popup-2d/guidance.md) | The camera is mostly fixed and printed cutouts provide the depth. |
+| [Popup 3D](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/popup-3d/guidance.md) | The camera sees the edge of the card, the joints move in depth, or the lighting changes in space. |
+| [Structures](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/structures/guidance.md) | The shot centers on a particular fold or the construction of a prop. |
+| [Papercraft Sports](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/papercraft-sports/guidance.md) | The story depends on visible player action, contact and motion across cuts. |
 
 ## Set the shot
 
@@ -37,7 +37,7 @@ For imagery used as a cutout, use an isolated silhouette with clean alpha and su
 
 Put the fold axis on the edge that stays attached. Use a parent group for scene placement and a child pivot for rotation. A single flap shares one baseline. A paired V-fold shares progress so the crease stays aligned. A slotted cross needs a readable side silhouette. A folded box or room benefits from separate wall and roof phases. Check mid-fold and endpoint poses from every camera angle the viewer will see.
 
-Derive parent progress from source ticks and pass it to `hinge.reset(progress)`. Evaluate independent joints from their own intervals. When two sheets intersect, replay the same poses and change the pivot, clearance or movement order. For particular prop shapes and joints, use the [Structures guide](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/structures/guidance.md#8-implementation).
+Derive parent progress from source ticks and pass it to `hinge.reset(progress)`. Evaluate independent joints from their own intervals. When two sheets intersect, replay the same poses and change the pivot, clearance or movement order. For particular prop shapes and joints, use the [Structures guide](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/structures/guidance.md#8-implementation).
 
 ## Choreograph the shot
 
@@ -65,4 +65,4 @@ Play at least one second on each side of the cut at normal speed with audio. Che
 - Compare direct seek, A → B → A, and two simultaneous placements. Trim into the action and check the first visible frame and corresponding sound.
 - Use [Comp acceptance checks](comp-clips.md#acceptance-checks) and [MCP capture](../../sframe-edit/references/mcp-capture.md) to compare actual Wry Preview and worker frames. Exercise any shadow, filter, readback or postprocess used by the shot at the affected tick.
 
-Load PaperKit and Three.js from the CDN at the pinned revisions declared in the sample HTML. Reuse the same dependency URLs and integrity values across paper scenes. Canvas 2D imports PaperKit 2D. The 3D module imports PaperKit 2D, Paper Motion and Three.js, so register all four dependencies plus the Three.js core module in the import map. [Popup 2D import map](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/popup-2d/preview/index.html) · [Popup 3D import map](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/popup-3d/preview/index.html)
+Load PaperKit and Three.js from the CDN at the pinned revisions declared in the sample HTML. Reuse the same dependency URLs and integrity values across paper scenes. Canvas 2D imports PaperKit 2D. The 3D module imports PaperKit 2D, Paper Motion and Three.js, so register all four dependencies plus the Three.js core module in the import map. [Popup 2D import map](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/popup-2d/preview/index.html) · [Popup 3D import map](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/popup-3d/preview/index.html)

@@ -33,6 +33,6 @@ python3 scripts/capture_template_preview.py 020 --at 0 1.8 2.9 3.8 5.5 --select 
 
 The command uses `sframe` for capture and `cwebp` for encoding. It needs a local desktop WebView. Review the visual checkpoints before replacing the Library image with the candidate.
 
-Use [020 · Top-down wooden table with milk-foam art](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/top-down-wooden-table-with-milk-foam-art/guidance.md#xem-thử-mẫu-020-ở-169) as a worked example. Its frame review includes the initial crema, the heart, the evolving leaf, the finished rosetta and the serving layout.
+Use [020 · Top-down wooden table with milk-foam art](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/top-down-wooden-table-with-milk-foam-art/guidance.md#xem-thử-mẫu-020-ở-169) as a worked example. Its frame review includes the initial crema, the heart, the evolving leaf, the finished rosetta and the serving layout.
 
 Publish the preview source, its image and the visual checkpoints together with each new template.

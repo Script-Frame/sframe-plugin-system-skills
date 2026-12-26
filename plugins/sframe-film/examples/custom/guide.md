@@ -1,6 +1,6 @@
 # A creature with a swiveling eye
 
-For a new anatomy, use CustomRig from the supplied SDK's sframe-character/custom-rig export. This is the rig layer of a character, to be bound to a Skin and behavior before mounting.
+For a new anatomy, use CustomRig from the supplied SDK's sframe-character-sdk/custom-rig export. This is the rig layer of a character, to be bound to a Skin and behavior before mounting.
 
 ```js
 const rig = new CustomRig([

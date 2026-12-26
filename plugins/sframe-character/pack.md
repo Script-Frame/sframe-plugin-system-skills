@@ -8,7 +8,7 @@ A source pack carries editable files, separate from a Film SDK serialized graph.
 {
   "manifest_version": 2,
   "requires": [],
-  "items": [{"id":"guide","kind":"character","entry":"plugins/guide/character.json","preview":{"thumbnail":"thumb.webp"}}],
+  "items": [{"id":"301","name":"Guide","kind":"character","entry":"plugins/guide/character.json","preview":{"thumbnail":"thumb.webp"}}],
   "id": "studio.cast",
   "name": "Studio Cast",
   "description": "Original cast",
@@ -21,7 +21,7 @@ A source pack carries editable files, separate from a Film SDK serialized graph.
 }
 ```
 
-Each distributed plugins/<slug>/ has a required character.json, skin/index.json, character.js, README.md and a 640 × 360 thumb.webp captured from the actual isolated actor with alpha and no baked background or labels. Use lowercase ASCII letters and digits separated by hyphens. Include all local dependencies, rig/, appearance/ and behavior/ as needed. Avoid hidden files, symlinks, arbitrary setup scripts, source photos and credentials. The ID must match the manifest item and character.json. In projects and Comps use characters/<id>/. Only advertise implemented actions.
+Each distributed plugins/<slug>/ has a required character.json, skin/index.json, character.js, README.md and a 640 × 360 thumb.webp captured from the actual isolated actor with alpha and no baked background or labels. Use lowercase ASCII letters and digits separated by hyphens. Include all local dependencies, rig/, appearance/ and behavior/ as needed. Avoid hidden files, symlinks, arbitrary setup scripts, source photos and credentials. The folder slug must match character.json id. Use the numeric item ID to import from the pack and match its name to the character name. In projects and Comps use characters/<slug>/. Only advertise implemented actions.
 
 ```json
 {
@@ -39,6 +39,12 @@ Each distributed plugins/<slug>/ has a required character.json, skin/index.json,
 ```
 
 Each action requires a display name, a nonblank description of the visible performance and its use, and a gestures object. Include the direction of movement or the speaker's intent when applicable. Use distinct IDs for variants. Both list and add return `action_descriptions` indexed by action ID. Search terms may match this text. Update older source packs before repacking.
+
+## Browser SDK
+
+Use the [public ESM import map](https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/character-importmap.json). Save it as character-importmap.json beside character.js. Import named SDK exports directly from its exact versioned HTTPS URL in actor, rig and behavior modules. Do not vendor or regenerate an SDK inside an actor.
+
+When staging the copied actor, merge its imports and integrity into the single inline import map in the Comp head before modules. Preserve Film and other pins. Reject conflicting versions or hashes. The CLI copies files only. Declare character.json and skin/index.json as Film resources, never the import map. Verify the module SHA-256 and the rendered Comp after staging. The first SDK fetch needs network access. Report a missing or mismatched dependency.
 
 For each SFrame actor export `createActor(model, index)` in character.js. Call `createPackActor` with an SDK rig instance, supported channels and color slots. Construct the rig and the factory from the same runtime build. Return the SDK rig, prepare function, actions and skins together with the actor-specific drawing and object hierarchy. Check this contract for every actor in trusted source tests before packing.
 
@@ -58,7 +64,7 @@ The corresponding skin/index.json belongs to this actor alone.
 
 The [character schema](character.schema.json) and [skin schema](skin-index.schema.json) check structure. Pack validation checks identity, referenced keys, inclusive numeric limits and matching color slots across skins. Use unique keys. Keys start with a lowercase ASCII letter and may contain lowercase ASCII letters, digits, hyphens and underscores. The character ID follows the folder rule above. Each JSON file is at most 64 KiB. Changing a skin selects appearance without changing action, time, object IDs or rig. New channels require renderer support. The actor owns units and limits.
 
-Declare each JSON file in the Comp main element with a hidden data-film-resource and data-clip-asset pointing to its package-relative path. At mount read data-film-text supplied by the worker or load via context.assets.url in a browser. Read once per mount. Do not cache mutable selection globally. Use the action ID and optional gesture overrides at each cue and preserve the ending root displacement when continuing movement. Expose skin names through root.dataset.filmSkins keyed by object ID and apply Film skin choices for that placement or shot.
+Declare the actor definition and skin index in the Comp main element with a hidden data-film-resource and data-clip-asset pointing to its package-relative path. At mount read data-film-text supplied by the worker or load via context.assets.url in a browser. Read once per mount. Do not cache mutable selection globally. Use the action ID and optional gesture overrides at each cue and preserve the ending root displacement when continuing movement. Expose skin names through root.dataset.filmSkins keyed by object ID and apply Film skin choices for that placement or shot.
 
 Document the actual import, rest pose, coordinate system, scale, timing, input fields, actions, sockets, object hierarchy, audio bindings, licensing and limitations. The host does not execute character.js on install. Explicitly bind the exports in the Comp with Film. Review third-party code before importing it.
 

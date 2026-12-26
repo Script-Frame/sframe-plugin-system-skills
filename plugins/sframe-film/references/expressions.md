@@ -1,6 +1,6 @@
 # Eyes and speech
 
-When the installed Film package exports sframe-character/gestures, use addGestures for custom axes and addGaze for independent horizontal and vertical pupil motion. Inspect availableActions before scheduling. For a custom blink, declare the parent eye joint's aperture (width, height, upperShare, lidId), add the direct lid child above the pupil, then use addBlink from sframe-character/human-face-rig. Check the middle of closure, full closure and reopening. Expect the covered pupil to disappear from the visible hits returned by `listObjects` at full closure. See the local package's README for the exact rig.
+When the installed Film package exports sframe-character-sdk/gestures, use addGestures for custom axes and addGaze for independent horizontal and vertical pupil motion. Inspect availableActions before scheduling. For a custom blink, declare the parent eye joint's aperture (width, height, upperShare, lidId), add the direct lid child above the pupil, then use addBlink from sframe-character-sdk/human-face-rig. Check the middle of closure, full closure and reopening. Expect the covered pupil to disappear from the visible hits returned by `listObjects` at full closure. See the local package's README for the exact rig.
 
 For dialogue, time the recording first. Map actual cue boundaries to source ticks. Use supported mouth slots and visemes when alignment is available. With amplitude alone, describe the result as jaw motion. Restore the resting mouth during silence. Offset gaze, brow and head motion so the listener reacts to the speaker.
 

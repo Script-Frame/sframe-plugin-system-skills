@@ -15,7 +15,7 @@ When a user asks an SFrame skill to create or rebuild a finished film, scene, an
 The `sframe@sframe` plugin loads the user-facing skills directly from this directory.
 
 ```sh
-codex plugin marketplace add 2noScript/sframe-plugin-system-skills
+codex plugin marketplace add Script-Frame/sframe-plugin-system-skills
 codex plugin add sframe@sframe
 ```
 

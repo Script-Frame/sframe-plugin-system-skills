@@ -50,7 +50,7 @@ Browser APIs such as Canvas 2D do not require an external library. For a library
 
 For `[three, webgl-shader, dom]`, render the 3D scene with Three.js, run a shader that visibly affects the scene, and render elements such as titles or captions in HTML. Check each layer at the ticks where the guide says it should be visible.
 
-For example, [009, Green Terminal Board](https://github.com/2noScript/sframe-plugin-comp/blob/main/plugins/green-terminal-board-compound-interest/guidance.md) calls for a title, values, a baseline and a closing comparison. For a SFrame Comp, put the markup in `index.html`, the board and type styles in `style.css`, and the count-up and SVG path reveal in `animation.js`. Build the numbers from the user's data and drive both the path and counter from the same source tick. Use the requested project size and the resolved cut duration.
+For example, [009, Green Terminal Board](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/green-terminal-board-compound-interest/guidance.md) calls for a title, values, a baseline and a closing comparison. For a SFrame Comp, put the markup in `index.html`, the board and type styles in `style.css`, and the count-up and SVG path reveal in `animation.js`. Build the numbers from the user's data and drive both the path and counter from the same source tick. Use the requested project size and the resolved cut duration.
 
 ## Fonts in Comp
 

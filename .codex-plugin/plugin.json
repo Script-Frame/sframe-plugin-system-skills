@@ -1,13 +1,13 @@
 {
   "name": "sframe",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Create HTML video compositions and procedural sounds, and work with SFrame projects using the Desktop Editor and CLI.",
   "author": {
     "name": "2noScript",
     "url": "https://github.com/2noScript"
   },
-  "homepage": "https://github.com/2noScript/sframe-plugin-system-skills",
-  "repository": "https://github.com/2noScript/sframe-plugin-system-skills",
+  "homepage": "https://github.com/Script-Frame/sframe-plugin-system-skills",
+  "repository": "https://github.com/Script-Frame/sframe-plugin-system-skills",
   "skills": "./plugins/",
   "interface": {
     "displayName": "SFrame",
@@ -15,8 +15,8 @@
     "longDescription": "Create seekable HTML, CSS, and JavaScript compositions, inspect and edit an open SFrame project through Editor MCP, and validate and export videos with the SFrame CLI.",
     "developerName": "2noScript",
     "category": "Creativity",
-    "websiteURL": "https://github.com/2noScript/sframe-plugin-system-skills",
-    "supportURL": "https://github.com/2noScript/sframe-plugin-system-skills/issues",
+    "websiteURL": "https://github.com/Script-Frame/sframe-plugin-system-skills",
+    "supportURL": "https://github.com/Script-Frame/sframe-plugin-system-skills/issues",
     "defaultPrompt": [
       "Create a 10-second animated title card for SFrame.",
       "Inspect the timeline in my open SFrame project.",
