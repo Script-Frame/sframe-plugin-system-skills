@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SFrame character.json v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "description", "skin", "action", "actions", "gestures"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "$ref": "#/definitions/label" },
+    "description": { "$ref": "#/definitions/label" },
+    "skin": { "$ref": "#/definitions/key" },
+    "action": { "$ref": "#/definitions/key" },
+    "actions": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": { "$ref": "#/definitions/key" },
+      "additionalProperties": {
+        "type": "object", "required": ["name", "description", "gestures"], "additionalProperties": false,
+        "properties": {
+          "name": { "$ref": "#/definitions/label" },
+          "description": { "$ref": "#/definitions/label" },
+          "gestures": {
+            "type": "object", "propertyNames": { "$ref": "#/definitions/key" },
+            "additionalProperties": { "type": "number" }
+          }
+        }
+      }
+    },
+    "gestures": {
+      "type": "object", "propertyNames": { "$ref": "#/definitions/key" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["min", "max", "default"],
+        "properties": { "min": {"type":"number"}, "max": {"type":"number"}, "default": {"type":"number"} }
+      }
+    }
+  },
+  "definitions": {
+    "key": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+    "label": { "type": "string", "pattern": "\\S" }
+  }
+}

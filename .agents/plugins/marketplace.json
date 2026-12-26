@@ -1,0 +1,20 @@
+{
+  "name": "sframe",
+  "interface": {
+    "displayName": "SFrame"
+  },
+  "plugins": [
+    {
+      "name": "sframe",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

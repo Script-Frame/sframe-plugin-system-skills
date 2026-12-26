@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "sframe-film": "https://cdn.jsdelivr.net/gh/2noScript/sframe-film@v0.2.0-dev.0/dist/sframe-film.min.js"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/gh/2noScript/sframe-film@v0.2.0-dev.0/dist/sframe-film.min.js": "sha256-roHnAvo4ydZDJ0e5Nnx1RBQdS0hShCHfyEX76eHQKxE="
+  }
+}

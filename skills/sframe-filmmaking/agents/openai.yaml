@@ -1,0 +1,4 @@
+interface:
+  display_name: "SFrame Filmmaking"
+  short_description: "Plan and deliver editable multi-shot SFrame films"
+  default_prompt: "Use $sframe-filmmaking to turn my brief into a scripted, timed and verified editable SFrame film in the requested style."

@@ -1,0 +1,46 @@
+{
+  "film_id": "chao-hanh",
+  "script": {
+    "status": "approved",
+    "revision": 1,
+    "approval": {"revision": 1, "sha256": "bbede7f1eb08c318741c737cd32a29d12e21fa0ffedb199aa36af161b9a27576", "evidence": "Fictional example only. Revision 1 approved."}
+  },
+  "duration_mode": "estimate",
+  "target_duration_ticks": 720000,
+  "duration_ticks": 720000,
+  "progress": [
+    {"step": 4, "status": "verified", "note": "Cảnh mở mắt cần hai nhân vật, chõng, bát cháo và hơi nóng."},
+    {"step": 5, "status": "active", "note": "Kiểm tra hướng cửa và ánh nắng sớm."}
+  ],
+  "assets": [
+    {"id": "hut", "kind": "environment", "design": "Lều tranh, cửa bên trái, nắng xiên qua vách."},
+    {"id": "thi-no", "kind": "character", "design": "Bước nhẹ, hai tay giữ bát ngang ngực."},
+    {"id": "chi-pheo", "kind": "character", "design": "Nằm nghiêng, mắt mở chậm."},
+    {"id": "bed", "kind": "prop", "design": "Chõng tre sát vách phải."},
+    {"id": "bowl", "kind": "prop", "design": "Bát sành, đáy đặt trên lòng bàn tay."},
+    {"id": "steam", "kind": "effect", "design": "Hơi nóng bám miệng bát."},
+    {"id": "dawn", "kind": "audio", "design": "Gà gáy ngoài ngõ xuyên qua hai cú máy."}
+  ],
+  "scenes": [
+    {
+      "id": "morning",
+      "beat": "Thị Nở mang cháo vào lều. Chí Phèo tỉnh giấc.",
+      "set_id": "hut",
+      "requires": ["thi-no", "chi-pheo", "bed", "bowl", "steam", "dawn"],
+      "shots": [
+        {
+          "id": "entrance", "start_tick": 0, "end_tick": 360000,
+          "assets": ["thi-no", "bowl", "steam", "dawn"],
+          "action": "Toàn cảnh từ cửa. Thị Nở bước vào rồi dừng lại.",
+          "entry": {"bowl": "thi-no:chest"}, "exit": {"bowl": "thi-no:waist"}
+        },
+        {
+          "id": "awake", "start_tick": 360000, "end_tick": 720000,
+          "assets": ["thi-no", "chi-pheo", "bed", "bowl", "steam", "dawn"],
+          "action": "Qua vai Thị Nở. Chí Phèo mở mắt nhìn bát cháo.",
+          "entry": {"bowl": "thi-no:waist"}, "exit": {"bowl": "thi-no:waist"}
+        }
+      ]
+    }
+  ]
+}

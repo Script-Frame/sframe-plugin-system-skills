@@ -1,0 +1,16 @@
+{
+  "manifest_version": 1,
+  "id": "sframe.system-skills",
+  "name": "SFrame System Skills",
+  "description": "Official SFrame workflows for projects, editing, characters, film, Comp, media and sound.",
+  "version": "1.0.0",
+  "kind": "skills_pack",
+  "api_version": 1,
+  "repository": "https://github.com/2noScript/sframe-plugin-system-skills",
+  "license": "LicenseRef-SFrame",
+  "author": {
+    "name": "2noScript",
+    "github": "2noScript",
+    "avatar_url": "https://github.com/2noScript.png"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "series_title": "Chuyện Dài Ở Cái Làng Này",
+  "style_mode": "chibi_standee",
+  "characters": [
+    {
+      "id": "boy",
+      "name": "Tý (Kính Cận)",
+      "proportions": "1:1 broad cheeks, 512x640 standee",
+      "face_identity": {
+        "source": "Original design for Tý",
+        "contour": "Short face widest below the eyes, small round chin",
+        "eyes_brows": "Wide-set round eyes, short raised brows",
+        "nose_mouth": "Button nose, small mouth with raised left corner",
+        "details": "Two freckles on the right cheek, visible without glasses"
+      },
+      "outline": { "ink_hex": "#3b2a26", "ink_px": 8, "cutout_rim_hex": "#f7f0dc" },
+      "palette": { "skin": "#ece7f0", "hair": "#3b2a26", "shirt": "#ece7f0", "shoes": "#473733" },
+      "expressions": ["neutral", "happy", "shock", "panic", "smug", "annoyed", "scheming", "blush", "worried", "speakClosed", "speakHalf", "speakOpen", "speakGrin"],
+      "poses": ["idle", "point", "handsUp", "hips", "think", "wave", "run"],
+      "held_props": ["notebook", "pencil"]
+    },
+    {
+      "id": "teacher",
+      "name": "Cô Giáo",
+      "proportions": "1:1 tapered oval head, 512x640 standee",
+      "face_identity": {
+        "source": "Original design for Cô Giáo",
+        "contour": "Tall forehead, high cheekbones, narrow chin",
+        "eyes_brows": "Almond eyes, long curved brows close to lids",
+        "nose_mouth": "Longer nose bridge, wide level lip line",
+        "details": "Off-center hair part, smile creases"
+      },
+      "outline": { "ink_hex": "#3b2a26", "ink_px": 8, "cutout_rim_hex": "#f7f0dc" },
+      "palette": { "skin": "#ece7f0", "hair": "#3b2a26", "aodai": "#dcebe4", "wedding_aodai": "#c82832", "ribbon": "#d4423b" },
+      "expressions": ["happy", "blush", "smug", "speakClosed", "speakHalf", "speakOpen", "speakGrin"],
+      "poses": ["idle", "point", "hips", "wave"],
+      "held_props": ["chalk", "ruler"]
+    }
+  ],
+  "sets": [
+    {
+      "id": "classroom",
+      "name": "Phòng học Làng",
+      "palette": { "upper_wall": "#d9c27a", "dado": "#5da89b", "chalkboard": "#264e39", "floor": "#6c391b" },
+      "landmarks": ["3x3 wooden desk grid", "green chalkboard at z=-5.12", "diagonal sunlight shaft"]
+    },
+    {
+      "id": "village_closing",
+      "name": "Lối về Làng Quê",
+      "palette": { "sky": "#efc180", "hill": "#b37846", "roof": "#b3382c" },
+      "landmarks": ["paperkit-3d folded hill", "tiled-roof village house"]
+    }
+  ]
+}

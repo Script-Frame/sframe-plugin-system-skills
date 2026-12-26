@@ -1,0 +1,4 @@
+interface:
+  display_name: "SFrame Film"
+  short_description: "Build editable Film characters, skins and animated shots"
+  default_prompt: "Use $sframe-film to create an editable Film Comp with selectable characters and compatible skins."

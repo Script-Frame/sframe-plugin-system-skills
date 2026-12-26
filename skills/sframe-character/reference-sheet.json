@@ -1,0 +1,13 @@
+{
+  "id": "actor-id",
+  "view": "front",
+  "imageSize": {"width": null, "height": null},
+  "landmarks": [{"part": "head", "parent": "torso", "x": null, "y": null, "visibility": "visible"}],
+  "silhouette": "",
+  "identityAnchors": [],
+  "palette": {},
+  "inferred": [],
+  "unseen": [],
+  "requiredActions": [],
+  "reviewedFrames": []
+}
