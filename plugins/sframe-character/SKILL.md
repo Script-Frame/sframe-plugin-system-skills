@@ -9,7 +9,7 @@ Use this workflow for an actor, including requests such as “tạo nhân vật 
 
 ## Use the shared Character SDK
 
-Library preview requires `CharacterPlayer.getFrame()`. Use [the bundled Character import map](character-importmap.json) for new actors. Before generating or copying an actor, read [the browser pin](pack.md#browser-sdk) and the project's characters/README.md. Check the resolved skill version in the project directory. The System Skills version, manifest schema, Film SDK and Character SDK have independent versions. Never derive a Character URL from any of the others.
+Library preview requires `CharacterPlayer.getFrame()`. For new actors run `sframe sdk-lock --json` at the project root. Use the Character entry in `result.import_map`. Only when `result.locked` is false use [the bundled Character import map](character-importmap.json). Stop on invalid locks. Preserve copied actor pins and report conflicting paths and versions. Before generating or copying an actor, read [the browser pin](pack.md#browser-sdk) and the project's characters/README.md. Check the resolved skill version in the project directory. The System Skills version, manifest schema, Film SDK and Character SDK have independent versions. Never derive a Character URL from any of the others.
 
 If an existing actor lacks the frame API or uses a different pin, report its path and actual pin. Ask before migrating project files. Changing just the URL will break an older factory. Migrate the binding, drawing function, imports and integrity together on a test copy. Verify the exported instance and a visible frame at rest, during an action and after switching skins. Check copied actors in each Comp separately and preserve existing timing.
 

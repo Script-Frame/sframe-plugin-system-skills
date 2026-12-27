@@ -7,6 +7,8 @@ description: Build or revise editable 2D animated films in SFrame Comp with the 
 
 For creating actors from references, reusing cast members and packaging them, follow [Character](../sframe-character/SKILL.md). Deliver standalone actors as isolated transparent layers first. Composite them over footage or scenery separately.
 
+Before new imports run `sframe sdk-lock --json` from the project root. Take only required imports and corresponding integrity entries from result.import_map. For locked=false follow the legacy instructions in [architecture](references/architecture.md). Stop on invalid locks. Preserve existing dependencies and report the paths and versions of conflicts before upgrading.
+
 Film owns scene direction, camera, rendering and mounting. Reusable actors use the [Character SDK contract](../sframe-character/pack.md#browser-sdk). Pin Film and Character independently in one import map. Use one URL and integrity value per SDK. Never use a Film version to select the Character SDK. Verify the actual exports of each pinned browser bundle and the actor's frame interface before staging a shot. Package subpaths are for bundlers.
 
 Deliver an editable Comp when asked for film production. For a design review or a single Skin request, stay within that scope. Work in the user's language. Keep actor identity, anatomy, artwork and performance independently editable.

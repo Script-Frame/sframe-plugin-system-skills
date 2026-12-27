@@ -1,6 +1,6 @@
 # Comp and Film runtime
 
-For new Film Comps use the [published browser module](https://github.com/Script-Frame/sframe-film-sdk) through the [pinned import map](film-importmap.json). Keep the blocking data-sframe-sdk host from Comp init. Merge the Film imports and integrity into one inline head script of type importmap before the animation module. Keep unrelated entries intact. The browser import name is exactly `sframe-film-sdk`. Subpaths mentioned in the guides identify development modules. Never copy the SDK into each Comp.
+For new Film Comps use the [published browser module](https://github.com/Script-Frame/sframe-film-sdk) with the Film URL and integrity returned by `sframe sdk-lock --json` in result.import_map. Only for locked=false use the [pack map](film-importmap.json). Keep the blocking data-sframe-sdk host from Comp init. Merge the Film imports and integrity into one inline head script of type importmap before the animation module. Keep unrelated entries intact. The browser import name is exactly `sframe-film-sdk`. Subpaths mentioned in the guides identify development modules. Never copy the SDK into each Comp.
 
 ```js
 import { mountFilm, createCanvasRenderer } from "sframe-film-sdk"

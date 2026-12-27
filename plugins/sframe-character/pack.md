@@ -44,7 +44,7 @@ Each action requires a display name, a nonblank description of the visible perfo
 
 ## Browser SDK
 
-Copy the [pinned Character SDK import map](character-importmap.json) beside character.js. Verify its URL and integrity against the published bundle. Import named SDK exports directly from its exact versioned HTTPS URL in actor, rig and behavior modules. Do not vendor or regenerate an SDK inside an actor.
+For new actors write `character-importmap.json` beside character.js using the sframe-character-sdk import and corresponding integrity from `sframe sdk-lock --json` (result.import_map). Only for locked=false use the [pack map](character-importmap.json). Verify its URL and integrity against the published bundle. Import named SDK exports directly from its exact versioned HTTPS URL in actor, rig and behavior modules. Do not vendor or regenerate an SDK inside an actor.
 
 When staging the copied actor, merge its imports and integrity into the single inline import map in the Comp head before modules. Preserve Film and other pins. Reject conflicting versions or hashes. The CLI copies files only. Declare character.json and skin/index.json as Film resources, never the import map. Verify the module SHA-256 and the rendered Comp after staging. The first SDK fetch needs network access. Report a missing or mismatched dependency.
 
