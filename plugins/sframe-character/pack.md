@@ -1,6 +1,6 @@
-# Character pack · manifest v2
+# Character pack · character.json schema 1
 
-A project owns editable actors under `characters/<id>/` beside `clips/`. A project actor follows the same file contract as an individual template. Only the distribution pack needs a plugin manifest and license. A Comp gets a separate snapshot under its own characters directory.
+A project owns editable actors under `characters/<slug>/` beside `clips/`. A project actor follows the same file contract as an individual template. Only the distribution pack needs a plugin manifest and license. A Comp gets a separate snapshot under its own characters directory.
 
 A source pack carries editable files, separate from a Film SDK serialized graph. Keep channel rules in project AGENTS.md. The root contains LICENSE, plugin.json and plugins/. For plugin.json supply real author, repository and license values.
 
@@ -21,11 +21,13 @@ A source pack carries editable files, separate from a Film SDK serialized graph.
 }
 ```
 
+Use a unique three-digit string in `character.json` for `item_id`. In packs the manifest supplies the number and any declared `item_id` must match. Copies keep the number. The CLI and MCP return this number as `id` and the folder slug as `character_id`. Use the number for add operations. Keep action and skin keys descriptive.
+
 Each distributed plugins/<slug>/ has a required character.json, skin/index.json, character.js, README.md and a 640 × 360 thumb.webp captured from the actual isolated actor with alpha and no baked background or labels. Use lowercase ASCII letters and digits separated by hyphens. Include all local dependencies, rig/, appearance/ and behavior/ as needed. Avoid hidden files, symlinks, arbitrary setup scripts, source photos and credentials. The folder slug must match character.json id. Use the numeric item ID to import from the pack and match its name to the character name. In projects and Comps use characters/<slug>/. Only advertise implemented actions.
 
 ```json
 {
-  "schema_version":1, "id":"guide", "name":"Guide", "description":"An editable presenter",
+  "schema_version":1, "item_id":"301", "id":"guide", "name":"Guide", "description":"An editable presenter",
   "skin":"blue", "action":"wave",
   "actions":{
     "wave":{"name":"Wave","description":"Raise an open hand and wave to greet the viewer.","gestures":{"wave":0.5}},
@@ -42,15 +44,17 @@ Each action requires a display name, a nonblank description of the visible perfo
 
 ## Browser SDK
 
-Use the [public ESM import map](https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.0/dist/character-importmap.json). Save it as character-importmap.json beside character.js. Import named SDK exports directly from its exact versioned HTTPS URL in actor, rig and behavior modules. Do not vendor or regenerate an SDK inside an actor.
+Copy the [pinned Character SDK import map](character-importmap.json) beside character.js. Verify its URL and integrity against the published bundle. Import named SDK exports directly from its exact versioned HTTPS URL in actor, rig and behavior modules. Do not vendor or regenerate an SDK inside an actor.
 
 When staging the copied actor, merge its imports and integrity into the single inline import map in the Comp head before modules. Preserve Film and other pins. Reject conflicting versions or hashes. The CLI copies files only. Declare character.json and skin/index.json as Film resources, never the import map. Verify the module SHA-256 and the rendered Comp after staging. The first SDK fetch needs network access. Report a missing or mismatched dependency.
 
-For each SFrame actor export `createActor(model, index)` in character.js. Call `createPackActor` with an SDK rig instance, supported channels and color slots. Construct the rig and the factory from the same runtime build. Return the SDK rig, prepare function, actions and skins together with the actor-specific drawing and object hierarchy. Check this contract for every actor in trusted source tests before packing.
+Export `createActor(model, index)` from `character.js`. Each call returns a fresh `new PackCharacter({ id: model.id }, model, index, binding, draw)`. Keep its prototype intact. Supply one SDK rig, supported channels and color slots per instance. Set optional `durationSeconds` to a positive number for each action and use `kind` to group motion, expression, secondary or speech. The SDK uses three seconds for actions without a specified duration.
 
-Use one rig per actor instance. The actor can customize proportions, attach props, supply art and choose movement timings. Every draw must evaluate the SDK skeleton with `actor.rig.sample({tick,ticksPerSecond}, placement, pose)`. Pose entries are local joint overrides. For Canvas, use `drawCanvasRig` with the returned matrices to keep artwork and hit geometry together. Release the compiled graph with `actor.rig.dispose()` on unmount. Run source tests for all actors before packaging. A metadata-only validation does not verify execution.
+For animated joints implement `binding.sampleRig(rig, time, cue, speech)` and return `rig.sample({tick, ticksPerSecond}, placement, pose)`. Use the exact matrices supplied to `draw(context, time, cue, speech, hit, matrices)` with `drawCanvasRig`. Report visible polygons through `hit(id, points)`. The Library reads the same matrices from `frame.pose.matrices`. To customize joint markers provide `previewJoints` entries with `id`, optional `parentId` and local offsets `x`, `y`.
 
-The corresponding skin/index.json belongs to this actor alone.
+Verify rest on open, one action, a compatible mix, reverse seek and skin changes. The Library uses `actor.actions(events).toFrames()` and `actor.useSkin(id)`. Keep drawing deterministic and isolate requested gestures when `cue.preview` is true. Enable mouth motion only on speaking actions. Dispose of each sequence and then its actor. The Library player handles this through `player.dispose()`.
+
+The actor owns its `skin/index.json`. A skin may name an `outfit` to choose a garment drawn by the painter using `cue.outfit`.
 
 ```json
 {

@@ -22,7 +22,7 @@ Use the folder name under clips/comp as the ID. Add `--at 2.5` for a source time
 | Locate or install the pinned skill pack | `sframe skills path comp --json` and `sframe skills install --json` |
 | Create a project | `sframe project create <existing-parent> --name <name> --json` |
 | Create an editable Comp package in the current project | `sframe comp init <id> --name <name> --duration-ms <ms> --json` |
-| Find or copy a [reusable actor](../sframe-character/SKILL.md) | `sframe characters list --project --json` then `sframe characters add <id> --project --comp <comp-id> --json`. Read the returned guide and bind the actor to the scene. |
+| Find or copy a [reusable actor](../sframe-character/SKILL.md) | `sframe characters list --project --json` then `sframe characters add <item-id> --project --comp <comp-id> --json`. Use the three-digit id returned by the list. Read the returned guide and bind the actor to the scene. |
 | List Comp templates or find a guide by its exact catalog ID | `sframe comp templates --json` and `sframe comp templates <template-id> --json` |
 | List caption templates or find an installed guide by ID | `sframe captions templates --json` and `sframe captions templates <template-id> --json`. Pass `--pack <plugin-id>` if the ID is ambiguous. Read the file at `result.guide`. |
 | Copy a sample or initialize a non-film template Comp | `sframe comp init --template <template-id> --json`. For animated films follow [Film integration](../sframe-film/references/architecture.md#adapt-a-template-for-film) and create a blank Comp without --template. |

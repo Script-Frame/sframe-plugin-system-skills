@@ -1,8 +1,8 @@
 {
   "imports": {
-    "sframe-film-sdk": "https://cdn.jsdelivr.net/gh/Script-Frame/sframe-film-sdk@v1.0.0/dist/sframe-film-sdk.min.js"
+    "sframe-film-sdk": "https://cdn.jsdelivr.net/gh/Script-Frame/sframe-film-sdk@v1.0.2/dist/sframe-film-sdk.min.js"
   },
   "integrity": {
-    "https://cdn.jsdelivr.net/gh/Script-Frame/sframe-film-sdk@v1.0.0/dist/sframe-film-sdk.min.js": "sha256-FF5MsokBgDGQBZUD/9bxWU6+KrnUNdoZmaaEXCHLXMY="
+    "https://cdn.jsdelivr.net/gh/Script-Frame/sframe-film-sdk@v1.0.2/dist/sframe-film-sdk.min.js": "sha256-bYoieqzTr0MJKckCr6DZGFegYnIXeyv0j1CuLRq4g+Q="
   }
 }

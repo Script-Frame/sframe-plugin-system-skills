@@ -34,11 +34,12 @@ Set `.cloth { fill: #15766c; }` in that skin's style.css. Register resources in 
 <span hidden data-film-resource data-clip-asset="./skins/jade/style.css"></span>
 ```
 
-For the packaged film-duel pattern, use the catalog loader and create the controls after building each character. The public createCharacter result wraps the bound model in .model.
+For the packaged film-duel pattern, use the catalog loader and create the controls after building each character. Use the rig, appearance and behavior layers from the actor definition.
 
 ```js
+const character = new LayeredCharacter({ id: actorId, x, y }, layers)
 const controls = character.model.createSkinControls(actorId)
-const show = character.perform({ id: actorId, x, y }, clock)
+const show = character.compile(clock)
 cast.push({ controls, show })
 // After all actors have joined the cast, once at mount
 root.dataset.filmSkins = JSON.stringify(Object.assign(Object.create(null),

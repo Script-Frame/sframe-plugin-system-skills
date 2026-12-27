@@ -1,0 +1,8 @@
+{
+  "imports": {
+    "sframe-character-sdk": "https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.2/dist/sframe-character-sdk.min.js"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/gh/Script-Frame/sframe-character-sdk@v1.0.2/dist/sframe-character-sdk.min.js": "sha256-jaHl0Vw+d5q6DvuTy/VsEMjNWztERIYn5po45EmGJN8="
+  }
+}

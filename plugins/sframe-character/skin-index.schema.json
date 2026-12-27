@@ -12,6 +12,7 @@
         "type":"object", "required":["name","colors"], "additionalProperties": false,
         "properties": {
           "name": {"type":"string", "pattern":"\\S"},
+          "outfit": {"type":"string","pattern":"^[a-z][a-z0-9_-]*$"},
           "colors": {
             "type":"object",
             "propertyNames": {"type":"string","pattern":"^[a-z][a-z0-9_-]*$"},

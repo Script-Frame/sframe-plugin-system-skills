@@ -3,9 +3,10 @@
   "title": "SFrame character.json v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "id", "name", "description", "skin", "action", "actions", "gestures"],
+  "required": ["schema_version", "item_id", "id", "name", "description", "skin", "action", "actions", "gestures"],
   "properties": {
     "schema_version": { "const": 1 },
+    "item_id": { "type": "string", "pattern": "^[0-9]{3}$" },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "name": { "$ref": "#/definitions/label" },
     "description": { "$ref": "#/definitions/label" },
@@ -19,6 +20,8 @@
         "properties": {
           "name": { "$ref": "#/definitions/label" },
           "description": { "$ref": "#/definitions/label" },
+          "kind": { "enum": ["motion", "expression", "secondary", "speech"] },
+          "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
           "gestures": {
             "type": "object", "propertyNames": { "$ref": "#/definitions/key" },
             "additionalProperties": { "type": "number" }
