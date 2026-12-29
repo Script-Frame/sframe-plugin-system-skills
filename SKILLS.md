@@ -1,10 +1,10 @@
 # SFrame user agent skills
 
-This directory contains **system skills** maintained by SFrame: [comp](plugins/sframe-comp/SKILL.md), [sframe-filmmaking](plugins/sframe-filmmaking/SKILL.md), [sframe-film](plugins/sframe-film/SKILL.md), [sframe-character](plugins/sframe-character/SKILL.md), [sframe-edit](plugins/sframe-edit/SKILL.md), [sframe-cli](plugins/sframe-cli/SKILL.md), [sframe-media](plugins/sframe-media/SKILL.md), [sframe-dubbing](plugins/sframe-dubbing/SKILL.md), and [sframe-sound](plugins/sframe-sound/SKILL.md). Third-party skills are installed separately as `skills_pack` plugins. Run `sframe skills list --json` from any directory to see both sources.
+This directory contains **system skills** maintained by SFrame: [comp](plugins/sframe-comp/SKILL.md), [sframe-filmmaking](plugins/sframe-filmmaking/SKILL.md), [sframe-film](plugins/sframe-film/SKILL.md), [sframe-character](plugins/sframe-character/SKILL.md), [sframe-edit](plugins/sframe-edit/SKILL.md), [sframe-cli](plugins/sframe-cli/SKILL.md), [sframe-media](plugins/sframe-media/SKILL.md), [sframe-dubbing](plugins/sframe-dubbing/SKILL.md), and [sframe-sound](plugins/sframe-sound/SKILL.md). Third-party skills are available separately. Run `sframe skills list --json` in the project to see its local guides.
 
 Keep the `plugins/` directory structure when sharing these skills so they can load their workflows and references.
 
-Open **Settings → Plugins → SFrame System Skills** and click **Download**. This source is built in. Once downloaded, its skills are always enabled. Plugin skills never replace system skills or change the project's system skill pin. Install and enable third-party packs in **Settings → Plugins**, then choose individual skills in **Settings → Skills**. Pack releases can change without rebuilding the app.
+SFrame creates the project with its own system guides. Run `sframe skills migrate` once in older projects. Refresh a catalog in **Settings → Plugins** to discover new versions. Run `sframe skills outdated` and review `sframe skills update --dry-run` before updating project pins. Enable optional sources in **Settings → Plugins** and grant individual skills in **Settings → Skills**. Fetch one with `sframe skills path <id> --json` or sync enabled skills with `sframe skills sync`.
 
 ## Creative deliverables in SFrame
 

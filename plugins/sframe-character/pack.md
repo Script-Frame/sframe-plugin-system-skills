@@ -72,4 +72,4 @@ Declare the actor definition and skin index in the Comp main element with a hidd
 
 Document the actual import, rest pose, coordinate system, scale, timing, input fields, actions, sockets, object hierarchy, audio bindings, licensing and limitations. The host does not execute character.js on install. Explicitly bind the exports in the Comp with Film. Review third-party code before importing it.
 
-Use `sframe characters pack <directory> <new.zip> --json` and test a trusted ZIP with `sframe characters install <file.zip> --json`. Installation selects that release for the user. Use an isolated SFRAME_PLUGIN_DIR for testing. Add the ID to a fresh test Comp, then validate and compare snapshots after disabling the pack. Previously copied actors remain independent.
+Validate a release with `sframe characters pack <directory> <new.zip> --json`. For a published character, select the exact source from `sframe library catalog --json` and run `sframe library download . <source> --json` in a test project. Add the ID to a fresh test Comp, then validate and compare snapshots after disabling the source. Previously copied actors remain independent.

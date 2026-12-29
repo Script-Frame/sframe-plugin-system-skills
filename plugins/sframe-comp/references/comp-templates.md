@@ -2,7 +2,7 @@
 
 Browse the [template gallery](template-gallery.md) to compare styles visually. Each template has a three-digit ID scoped to its pack, including any leading zero. Use the exact ID from the user's request or the Library's **Copy ID** action to find the guide in the [catalog](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugin.json). You can also look up a template by folder name or exact display name. If a name is unknown or ambiguous, show the matching IDs and ask which one they mean. When the user delegates the choice, select the closest fit and state its ID.
 
-Catalog queries work outside a project. Run `sframe comp init` in the project root. The first lists visual templates from enabled Comp plugins. The second returns the selected template's description, techniques and absolute `guide` path. Open that file before authoring. For a duplicate ID, specify its source with `--pack <plugin-id>`. For caption styles, use `sframe captions templates`.
+Browse `sframe library catalog --json` for available templates. From the project root, fetch the chosen item with `sframe library download . <source> --json` using its exact catalog source. The first command below lists downloaded visual templates. The second returns the selected description, techniques and absolute `guide` path. Open the guide before authoring. For duplicate IDs specify `--pack <plugin-id>` and, if needed, `--version <version>`. For caption styles, use `sframe captions templates`.
 
 ```sh
 sframe comp templates --json
@@ -15,7 +15,7 @@ Use the whole catalog when answering which templates are available. Count the Co
 
 For animated films apply [Film integration](../../sframe-film/references/architecture.md#adapt-a-template-for-film) to the initialized or existing package. Template examples and old preview scripts have no authority over the Film runtime.
 
-Use the installed catalog for the current template list. Each visual guide lives beside its runnable Preview in the template folder. For example, [3-Color Risograph Poster](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/3-color-risograph-poster/guidance.md) describes a paper grain, offset ink, layout and motion. Use the [SFrame authoring workflow for style guides](comp-style-guides.md) to turn the chosen design into the project's own `index.html`, `style.css` and `animation.js`.
+Use the Library catalog for the current template list. Each visual guide lives beside its runnable Preview in the template folder. For example, [3-Color Risograph Poster](https://github.com/Script-Frame/sframe-plugin-comp/blob/main/plugins/3-color-risograph-poster/guidance.md) describes a paper grain, offset ink, layout and motion. Use the [SFrame authoring workflow for style guides](comp-style-guides.md) to turn the chosen design into the project's own `index.html`, `style.css` and `animation.js`.
 
 The user chooses the frame ratio and size. Guide layout measurements describe the reference scene. Adapt them to the user's frame and confirm that text and action fit. The template metadata does not set an aspect ratio.
 

@@ -8,7 +8,7 @@ Built-in workflows for the SFrame CLI, editor, compositions and media.
 https://github.com/Script-Frame/sframe-plugin-system-skills
 ```
 
-In **Settings → Plugins**, select **SFrame System Skills → Download**. This pack stays enabled.
+SFrame downloads these guides when it creates a project. For older projects, run `sframe skills migrate`.
 
 ## Usage
 
