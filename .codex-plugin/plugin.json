@@ -1,6 +1,6 @@
 {
   "name": "sframe",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Create HTML video compositions and procedural sounds, and work with SFrame projects using the Desktop Editor and CLI.",
   "author": {
     "name": "2noScript",

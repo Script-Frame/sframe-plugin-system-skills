@@ -71,4 +71,6 @@ When asked to export a video, start a background job with `sframe_export_start` 
 
 ## Share a playable Comp
 
-For standalone viewing without Desktop use [CLI Live Comp](../sframe-cli/SKILL.md). For a link attached to the open Editor use `sframe_preview_open` with the project session and the exact Library source. Send the returned URL intact as a Markdown link. Keep that session open while the user watches. [Link lifetime and access](references/editor-mcp.md#playable-comp-links)
+To review all saved scenes in an attached project use `sframe_project_live_open` with `session_id` and optional `scene_id` and `t` in scene seconds. Check that the tool is available first. Return the full private URL only to the requester and keep the session open.
+
+For standalone viewing without Desktop use [CLI Live](../sframe-cli/SKILL.md). For a link attached to the open Editor use `sframe_preview_open` with the project session and the exact Library source. Send the returned URL intact as a Markdown link. Keep that session open while the user watches. [Link lifetime and access](references/editor-mcp.md#playable-comp-links)
